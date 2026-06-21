@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>City Lifestyle KMeans Cluster</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>City Lifestyle Cluster Prediction</h1>
+
+    <form action="/predict" method="POST">
+
+        <label>Population Density</label>
+        <input type="number" step="any" name="population_density" required>
+
+        <label>Average Income</label>
+        <input type="number" step="any" name="avg_income" required>
+
+        <label>Internet Penetration</label>
+        <input type="number" step="any" name="internet_penetration" required>
+
+        <label>Average Rent</label>
+        <input type="number" step="any" name="avg_rent" required>
+
+        <label>Air Quality Index</label>
+        <input type="number" step="any" name="air_quality_index" required>
+
+        <label>Public Transport Score</label>
+        <input type="number" step="any" name="public_transport_score" required>
+
+        <label>Happiness Score</label>
+        <input type="number" step="any" name="happiness_score" required>
+
+        <label>Green Space Ratio</label>
+        <input type="number" step="any" name="green_space_ratio" required>
+
+        <button type="submit">Predict Cluster</button>
+    </form>
+
+    {% if prediction_text %}
+        <h2>{{ prediction_text }}</h2>
+    {% endif %}
+</div>
+
+</body>
+</html>
